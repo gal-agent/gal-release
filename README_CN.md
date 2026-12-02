@@ -1,28 +1,38 @@
 <p align="center">
   <a href="https://github.com/gal-agent/gal-release/releases/latest"><img src="https://img.shields.io/github/v/release/gal-agent/gal-release?sort=semver&style=flat-square&color=2f81f7" alt="最新版本"></a>
-  <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Linux%20%7C%20macOS%20%7C%20Windows-4c1?style=flat-square" alt="支持的平台">
-  <img src="https://img.shields.io/badge/%E5%BD%A2%E6%80%81-CLI%20%7C%20GUI%20%7C%20IM-8957e5?style=flat-square" alt="产品形态">
-  <img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-Apache--2.0-blue?style=flat-square" alt="许可证">
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-4c1?style=flat-square" alt="支持平台">
+  <img src="https://img.shields.io/badge/front%20ends-CLI%20%7C%20GUI%20%7C%20IM-8957e5?style=flat-square" alt="三种形态">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="许可证">
   <a href="https://github.com/gal-agent/gal-release/stargazers"><img src="https://img.shields.io/github/stars/gal-agent/gal-release?style=flat-square&color=gold" alt="Stars"></a>
   <a href="https://github.com/gal-agent/gal-release/releases"><img src="https://img.shields.io/github/downloads/gal-agent/gal-release/total?style=flat-square&color=success" alt="下载量"></a>
 </p>
 
 # GAL 发版仓库
 
-[English](README.md)
+[English](README.md) · [官网](https://agent-home.ai) · [全部版本](https://github.com/gal-agent/gal-release/releases)
 
-**GAL —— General Agent Loop & Executor。可以放手干活的 LLM 智能体。** 一个二进制，同时提供终端、桌面端和 IM 三种形态，覆盖 Linux、macOS、Windows。零安装，内核级沙箱默认开启。
+**GAL —— General Agent Loop & Executor。可以放手干活的 LLM 智能体。** 你用大白话说要什么，它自己去读文件、改代码、跑命令、验证结果，一直做到完成为止。一个二进制，同时提供终端、桌面端和 IM 三种形态，覆盖 Linux、macOS、Windows。零安装，内核级沙箱默认开启。
+
+## 下载一个文件就能用
+
+下表中的文件名都是指向最新版本的直连下载。
+
+| 你的机器 | 下载 | 然后 |
+|---|---|---|
+| **Windows** —— 桌面端 | [`galw-windows-amd64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-windows-amd64.zip) | 解压，双击 `galw.exe` |
+| **macOS** —— 桌面端，Apple 芯片 | [`galw-darwin-arm64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-darwin-arm64.zip) | 解压，`bash galw-darwin-arm64/install.sh` |
+| **macOS** —— 桌面端，Intel 芯片 | [`galw-darwin-amd64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-darwin-amd64.zip) | 解压，`bash galw-darwin-amd64/install.sh` |
+| **Linux** —— 桌面端 | [`galw-linux-amd64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-linux-amd64.tar.gz) | `tar xzf galw-linux-amd64.tar.gz && ./galw` |
+| **Linux** —— 终端 | [`gal-linux-amd64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-linux-amd64.tar.gz) | `tar xzf gal-linux-amd64.tar.gz && ./gal init && ./gal chat` |
+| **macOS** —— 终端 | [`gal-darwin-arm64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-darwin-arm64.tar.gz) / [`gal-darwin-amd64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-darwin-amd64.tar.gz) | `tar xzf … && bash install.sh` |
+| **Windows** —— 终端 | [`gal-windows-amd64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-windows-amd64.zip) | 解压，运行 `gal.exe` |
+| **手机 / 团队群聊** | 不用下载 | 在一台电脑上运行 `gal serve`，接入飞书 / 钉钉 / Slack |
+
+**不知道选哪个？** Windows 选 `galw-windows-amd64.zip`；2021 年之后的 Mac 选 `galw-darwin-arm64.zip`，更早的选 `galw-darwin-amd64.zip`；服务器走 SSH 选 `gal-linux-amd64.tar.gz`。要找旧版本 → [全部版本](https://github.com/gal-agent/gal-release/releases)。
+
+**第一次运行。** `gal init`（桌面端是侧边栏的 **Management**）会问你主要拿 GAL 做什么，然后配置模型服务商 —— 请先准备好 API Key：内置 50 家厂商，任何 OpenAI 兼容或 Anthropic 兼容的接口也能用。之后 `gal chat` 打开终端智能体，`gal serve` 把同一个智能体接到手机上。没配 Key 会在一开始就明确告诉你，而不是做到一半才失败。
 
 ![GAL](image/gal-cli.png)
-
-```bash
-# Linux / macOS
-./gal init && ./gal chat
-
-# Windows GUI —— 双击 galw.exe 即可
-```
-
-<p align="center"><img src="image/desktop.png" alt="GAL 桌面端界面" width="720"></p>
 
 > ★ **如果 GAL 帮你省下了时间，欢迎[点个 Star](https://github.com/gal-agent/gal-release/stargazers)。** 更多人是通过 Star 找到它的。
 
@@ -30,56 +40,49 @@
 
 ## 一个二进制，三种形态
 
-| 形态 | 二进制 | 启动方式 |
-|------|--------|----------|
-| 终端 / SSH | `gal` | 拷过去，运行 |
-| 桌面端 | `galw` | 拷过去，双击 |
-| IM / HTTP 服务 | `gal serve` | 拷过去，填上 token，运行 |
+| 形态 | 程序 | 怎么启动 |
+|---|---|---|
+| 终端 / SSH | `gal` | 复制文件，直接运行 |
+| 桌面应用 | `galw` | 复制文件，双击 |
+| IM / HTTP 服务 | `gal serve` | 复制文件，填好 Token，运行 |
 
-CLI、GUI、IM 共用同一套引擎、同一份会话文件（`~/.gal/sessions/`）和同一套沙箱策略——在电脑前开始，在手机上继续。
+CLI、GUI 和 IM 跑的是同一个引擎，读写 `~/.gal/sessions/` 里同一批会话文件，遵守同一套沙箱策略 —— 在电脑前开工，路上用手机接着聊。
 
-## 它不一样的地方
+<p align="center"><img src="image/desktop.png" alt="GAL 桌面端界面" width="720"></p>
 
-### 真机上也敢开
+## 它凭什么不一样
 
-内核级沙箱，三大平台同一套安全模型：
+### 敢在真机上跑的沙箱，不是玩具
 
-- **Linux** —— 私有挂载命名空间（`CLONE_NEWNS`）+ OverlayFS，由二进制自身通过 `mount(2)` 建立，不需要 `bwrap`、`unshare` 或宿主机上的任何辅助程序。`$HOME` 以 overlay 方式挂载：`~/.aws/config` 照常可读，写入落在 tmpfs，永远不落到磁盘。`PR_SET_NO_NEW_PRIVS` 阻止 setuid 提权。
-- **macOS** —— 由同一份策略生成的 Seatbelt（`sandbox-exec`）配置。
-- **Windows** —— 受限令牌（`CreateRestrictedToken` + `WRITE_RESTRICTED`）：写入被限定在项目目录、会话临时目录和工具链缓存内，读取不受限制，因此每个工具读写文件的表现与沙箱外完全一致。
+内核级隔离，三个系统同一套安全模型：
 
-智能体在项目内拥有完整生产力，但无法损坏系统，也无法外传机密。需要装包或重启服务？`/sudo <msg>` 精确放行一轮，下一轮自动恢复。
+- **Linux** —— 由二进制自己通过 `mount(2)` 建私有 mount 命名空间（`CLONE_NEWNS`）加 OverlayFS。不需要 `bwrap`、`unshare`，也不往宿主机装任何辅助程序。`$HOME` 以 overlay 方式挂载：`~/.aws/config` 照常读到，写入落在 tmpfs，永远碰不到磁盘。`PR_SET_NO_NEW_PRIVS` 挡住 setuid 提权。
+- **macOS** —— 由同一份策略生成 Seatbelt 配置（`sandbox-exec`）。
+- **Windows** —— 受限令牌（`CreateRestrictedToken` 加 `WRITE_RESTRICTED`）：写入限制在项目目录、会话临时目录和工具链缓存内，读取不受限，每个工具的读写和统计行为与 GAL 之外完全一致。
 
-### 长会话也能扛住
+智能体在你的项目里照常干活，但既毁不掉这台机器，也带不走密钥。确实要装依赖、重启服务？`/sudo <消息>` 只放开一轮，之后自动收回。
 
-由模型自己决定哪些压缩、哪些保留，而不是固定截断。单次会话可支撑数万轮交互，当前轮永远受保护，图片用过即卸载。
+### 跑很久也不失忆的上下文
 
-### 自我扩展
+保留还是压缩，由智能体自己判断，而不是固定的截断策略。一个会话里几万轮照跑，当前轮永远受保护，图片用过即卸载。
 
-- **Skills** —— 把 `SKILL.md` 和脚本放进一个目录，智能体自动识别，脚本即工具。
-- **MCP** —— 接任意 MCP 服务器，工具和资源自动出现，按需加载。
+### 可以自己长本事
 
-### 模型随意换
+- **Skills** —— 把一个 `SKILL.md` 和脚本丢进目录，智能体就学会这个技能，脚本直接变成工具。
+- **MCP** —— 接任意 MCP server，它的工具和资源自动出现，按需加载。
 
-任何 OpenAI 兼容或 Anthropic 端点都能用，内置选择器覆盖 50 家厂商，换模型、换供应商不需要重装。
+### 模型随便换
+
+任何 OpenAI 兼容或 Anthropic 兼容的接口都能用 —— 内置选择器覆盖 50 家厂商，换模型、换厂商都不用重装。
 
 ---
 
-## 下载
+## 压缩包里是什么
 
-每个 [Release](https://github.com/gal-agent/gal-release/releases) 包含分平台压缩包。压缩包内的二进制是干净名称（`gal` / `galw`），平台信息只体现在文件名上。
-
-| 平台 | CLI（`gal`） | GUI（`galw`） |
-|------|-------------|--------------|
-| Linux amd64 | `gal-linux-amd64.tar.gz` | `galw-linux-amd64.tar.gz` |
-| macOS amd64（Intel） | `gal-darwin-amd64.tar.gz` | `galw-darwin-amd64.zip` |
-| macOS arm64（Apple Silicon） | `gal-darwin-arm64.tar.gz` | `galw-darwin-arm64.zip` |
-| Windows amd64 | `gal-windows-amd64.zip` | `galw-windows-amd64.zip` |
-
-### 压缩包里有什么
+包内可执行文件是干净的名字（`gal` / `galw`），平台信息只体现在压缩包文件名上。
 
 | 压缩包 | 内容 |
-|--------|------|
+|---|---|
 | `gal-linux-amd64.tar.gz` | `gal` |
 | `gal-darwin-*.tar.gz` | `gal`、`install.sh`、`README.txt` |
 | `gal-windows-amd64.zip` | `gal.exe` |
@@ -87,72 +90,54 @@ CLI、GUI、IM 共用同一套引擎、同一份会话文件（`~/.gal/sessions/
 | `galw-darwin-*.zip` | `galw-darwin-<arch>/GAL.app`、`install.command`、`install.sh`、`README.txt` |
 | `galw-windows-amd64.zip` | `galw.exe` |
 
-### 快速开始
-
-```bash
-# Linux —— 无需安装
-tar xzf gal-linux-amd64.tar.gz
-./gal init && ./gal chat
-
-# macOS CLI —— 压缩包自带安装脚本，会一并清除隔离标记
-tar xzf gal-darwin-arm64.tar.gz
-bash install.sh
-
-# macOS GUI —— 压缩包里不是裸 .app，安装脚本同样处理隔离标记
-unzip galw-darwin-arm64.zip
-cd galw-darwin-arm64 && bash install.sh
-
-# Windows
-#   CLI：解压 gal-windows-amd64.zip，运行 gal.exe
-#   GUI：解压 galw-windows-amd64.zip，双击 galw.exe
-```
-
 ### macOS 首次启动
 
-GAL 未经过 Apple 公证，因此 macOS 会给每个下载文件打上隔离（quarantine）标记。根据系统版本，你会遇到两种提示之一：
+GAL 没有经过 Apple 公证，因此 macOS 会给每个下载文件打上隔离标记。根据系统版本，你会看到两种弹窗之一：
 
-- **「无法打开，因为无法验证开发者」** —— 右键点击文件，选择**打开**，再点一次**打开**，此授权会被记住。
-- **「已损坏，无法打开」** —— 右键无效，这仍是隔离标记而非文件损坏。在终端清除：CLI 用 `xattr -cr gal`，App 用 `xattr -cr GAL.app`，或直接运行压缩包里的 `install.sh` / `install.command`。
+- **"无法打开，因为无法验证开发者"** —— 右键点文件，选 **打开**，再点一次 **打开**，这个授权会被记住。
+- **"已损坏，打不开"** —— 右键没用；它还是那个隔离标记，不是文件坏了。在终端里清掉即可：终端版 `xattr -cr gal`，桌面版 `xattr -cr GAL.app`，或者直接运行包里的 `install.sh` / `install.command`。
 
-若 Finder 阻止 `install.command` 运行，从终端执行 `bash install.sh` 即可——Finder 的限制在终端不生效。
+如果 Finder 连 `install.command` 都不让运行，就在终端里执行 `bash install.sh` —— Finder 的限制在那里不生效。
 
 ### 运行要求
 
-| 平台 | 需要 |
-|------|------|
-| Linux（CLI） | 无——静态链接，容器内、SSH 长连都能直接跑 |
-| Linux（GUI） | 原生窗口需要 WebKitGTK 4.1（`libwebkit2gtk-4.1-0`）和 GTK 3；缺失时同一套 GUI 在浏览器中打开 |
-| macOS | macOS 12 及以上；原生窗口需要 macOS 14 及以上，12–13 上同一套 GUI 在浏览器中打开 |
-| Windows | GUI 需要 Windows 10 1803+（自带 WebView2）；CLI 无要求 |
+| 平台 | 需要什么 |
+|---|---|
+| Linux（终端） | 什么都不需要 —— 静态链接，容器里、SSH 下都能直接跑 |
+| Linux（桌面端） | 原生窗口需要 WebKitGTK 4.1（`libwebkit2gtk-4.1-0`）和 GTK 3；没有就自动用浏览器打开同一个界面 |
+| macOS | macOS 12 及以上；原生窗口需要 macOS 14 及以上，12–13 上同一个界面用浏览器打开 |
+| Windows | 桌面端需要 Windows 10 1803+（WebView2 随系统提供）；终端版什么都不需要 |
 
-### 校验完整性
+### 校验你下载的文件
 
-每个版本附带 `checksums.txt`：
+每个版本都带一个 `checksums.txt`，列出全部压缩包：
 
 ```bash
-sha256sum -c checksums.txt --ignore-missing
+sha256sum -c checksums.txt --ignore-missing          # Linux
+shasum -a 256 -c checksums.txt --ignore-missing      # macOS
 ```
 
 ---
 
 ## 反馈
 
-- 🐛 **Bug 报告** —— [提交 Issue](https://github.com/gal-agent/gal-release/issues/new?labels=bug)
-- ✨ **功能建议** —— [提交 Issue](https://github.com/gal-agent/gal-release/issues/new?labels=enhancement)
-- 💬 **官网反馈页** —— [agent-home.ai/feedback.html](https://agent-home.ai/feedback.html)
+- 🐛 **报 Bug** —— [提 issue](https://github.com/gal-agent/gal-release/issues/new?labels=bug)
+- ✨ **要功能** —— [提 issue](https://github.com/gal-agent/gal-release/issues/new?labels=enhancement)
+- 💬 **官网表单** —— [agent-home.ai/feedback.html](https://agent-home.ai/feedback.html)
+- 📖 **怎么用？** —— [Discussions](https://github.com/gal-agent/gal-release/discussions)
 
 ## 交流群
 
-扫码加入用户反馈交流群（飞书）：
+扫码加入用户反馈群（飞书）：
 
-<p align="center"><img src="image/feishu.png" alt="用户反馈交流群二维码" width="220"></p>
+<p align="center"><img src="image/feishu.png" alt="用户反馈群二维码" width="220"></p>
 
-## 链接
+## 相关链接
 
-- [官方网站](https://agent-home.ai) —— 文档、下载页、反馈
-- [最新版本](https://github.com/gal-agent/gal-release/releases/latest) —— 本次构建
-- [所有版本](https://github.com/gal-agent/gal-release/releases) —— 完整版本历史
+- [官网](https://agent-home.ai) —— 文档、下载、反馈
+- [最新版本](https://github.com/gal-agent/gal-release/releases/latest) —— 最新的构建
+- [全部版本](https://github.com/gal-agent/gal-release/releases) —— 完整版本历史
 
 ## 许可证
 
-GAL 以 Apache License 2.0 发布，本仓库中的二进制即按此条款分发。第三方组件及其声明见源码分发包中的 `NOTICE` 文件。
+GAL 以 Apache License 2.0 发布 —— 本仓库的二进制文件同样遵循该许可。第三方组件及其声明列在源码分发包的 `NOTICE` 文件中。

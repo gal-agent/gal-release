@@ -9,20 +9,30 @@
 
 # GAL
 
-[中文文档](README_CN.md)
+[中文文档](README_CN.md) · [Website](https://agent-home.ai) · [All releases](https://github.com/gal-agent/gal-release/releases)
 
-**GAL — General Agent Loop & Executor.** An LLM agent you can let loose. One binary serves the terminal, a desktop app and your IM channels on Linux, macOS and Windows. Zero install, and a kernel-enforced sandbox that stays on.
+**GAL — General Agent Loop & Executor.** You say what you want in plain language, it reads your files, edits them, runs commands and checks its own work — then keeps going until the job is done. One binary: a terminal app, a desktop app and an IM bot, on Linux, macOS and Windows. Nothing to install, and a kernel-enforced sandbox that is on by default.
+
+## Download one file
+
+Every name below is a direct link to the current release.
+
+| Your machine | Download | Then |
+|---|---|---|
+| **Windows** — desktop app | [`galw-windows-amd64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-windows-amd64.zip) | unzip, double-click `galw.exe` |
+| **macOS** — desktop app, Apple Silicon | [`galw-darwin-arm64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-darwin-arm64.zip) | unzip, `bash galw-darwin-arm64/install.sh` |
+| **macOS** — desktop app, Intel | [`galw-darwin-amd64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-darwin-amd64.zip) | unzip, `bash galw-darwin-amd64/install.sh` |
+| **Linux** — desktop app | [`galw-linux-amd64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/galw-linux-amd64.tar.gz) | `tar xzf galw-linux-amd64.tar.gz && ./galw` |
+| **Linux** — terminal | [`gal-linux-amd64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-linux-amd64.tar.gz) | `tar xzf gal-linux-amd64.tar.gz && ./gal init && ./gal chat` |
+| **macOS** — terminal | [`gal-darwin-arm64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-darwin-arm64.tar.gz) / [`gal-darwin-amd64.tar.gz`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-darwin-amd64.tar.gz) | `tar xzf … && bash install.sh` |
+| **Windows** — terminal | [`gal-windows-amd64.zip`](https://github.com/gal-agent/gal-release/releases/latest/download/gal-windows-amd64.zip) | unzip, run `gal.exe` |
+| **Phone / team chat** | nothing to download | run `gal serve` on one computer, connect Feishu / DingTalk / Slack |
+
+**No idea which?** Windows → `galw-windows-amd64.zip`. Mac from 2021 on → `galw-darwin-arm64.zip`, older Mac → `galw-darwin-amd64.zip`. A server over SSH → `gal-linux-amd64.tar.gz`. Need an older version → [all releases](https://github.com/gal-agent/gal-release/releases).
+
+**First run.** `gal init` (or **Management** in the desktop app) asks what you will use GAL for, then sets up your model provider — have an API key ready: 50 vendors are built in, and any OpenAI-compatible or Anthropic endpoint also works. Then `gal chat` opens the terminal agent, `gal serve` puts the same agent on your phone. A missing key is reported before anything else happens, not in the middle of a task.
 
 ![GAL](image/gal-cli.png)
-
-```bash
-# Linux / macOS
-./gal init && ./gal chat
-
-# Windows GUI — double-click galw.exe, done.
-```
-
-<p align="center"><img src="image/desktop.png" alt="GAL desktop GUI" width="720"></p>
 
 > ★ **If GAL saves you time, please [star this repo](https://github.com/gal-agent/gal-release/stargazers).** Stars are how the next person finds it.
 
@@ -37,6 +47,8 @@
 | IM / HTTP server | `gal serve` | copy the file, fill in tokens, run it |
 
 CLI, GUI and IM run the same engine, on the same session files in `~/.gal/sessions/`, under the same sandbox policy — start at your desk, continue from your phone.
+
+<p align="center"><img src="image/desktop.png" alt="GAL desktop GUI" width="720"></p>
 
 ## What sets it apart
 
@@ -65,18 +77,9 @@ Any OpenAI-compatible or Anthropic endpoint works — the built-in picker covers
 
 ---
 
-## Downloads
+## What is in each archive
 
-Every [Release](https://github.com/gal-agent/gal-release/releases) carries platform-specific archives. The binary inside has a clean name (`gal` / `galw`); the platform is encoded in the archive name only.
-
-| Platform | CLI (`gal`) | GUI (`galw`) |
-|----------|-------------|--------------|
-| Linux amd64 | `gal-linux-amd64.tar.gz` | `galw-linux-amd64.tar.gz` |
-| macOS amd64 (Intel) | `gal-darwin-amd64.tar.gz` | `galw-darwin-amd64.zip` |
-| macOS arm64 (Apple Silicon) | `gal-darwin-arm64.tar.gz` | `galw-darwin-arm64.zip` |
-| Windows amd64 | `gal-windows-amd64.zip` | `galw-windows-amd64.zip` |
-
-### What is inside each archive
+The binary inside has a clean name (`gal` / `galw`); the platform is encoded in the archive name only.
 
 | Archive | Contents |
 |---------|----------|
@@ -87,32 +90,12 @@ Every [Release](https://github.com/gal-agent/gal-release/releases) carries platf
 | `galw-darwin-*.zip` | `galw-darwin-<arch>/GAL.app`, `install.command`, `install.sh`, `README.txt` |
 | `galw-windows-amd64.zip` | `galw.exe` |
 
-### Quick start
+### macOS: the first launch
 
-```bash
-# Linux — nothing to install
-tar xzf gal-linux-amd64.tar.gz
-./gal init && ./gal chat
-
-# macOS CLI — the tarball ships an installer that clears the quarantine flag
-tar xzf gal-darwin-arm64.tar.gz
-bash install.sh
-
-# macOS GUI — the zip is not a bare .app, its installer handles the same flag
-unzip galw-darwin-arm64.zip
-cd galw-darwin-arm64 && bash install.sh
-
-# Windows
-#   CLI: extract gal-windows-amd64.zip, run gal.exe
-#   GUI: extract galw-windows-amd64.zip, double-click galw.exe
-```
-
-### First launch on macOS
-
-GAL is not notarised by Apple, so macOS tags every download with a quarantine flag. Depending on the macOS version you see one of two dialogs:
+GAL is not notarised by Apple, so macOS tags every download with a quarantine flag. Depending on your macOS version you see one of two dialogs:
 
 - **"cannot be opened because the developer cannot be verified"** — right-click the file, choose **Open**, then **Open** again. That approval is remembered.
-- **"is damaged and can't be opened" / "已损坏"** — right-click does not help; this is the same quarantine flag, not a corrupt file. Clear it from a terminal: `xattr -cr gal` for the CLI, `xattr -cr GAL.app` for the app, or just run the bundled `install.sh` / `install.command`.
+- **"is damaged and can't be opened"** — right-click does not help; this is the same quarantine flag, not a corrupt file. Clear it from a terminal: `xattr -cr gal` for the CLI, `xattr -cr GAL.app` for the app, or just run the bundled `install.sh` / `install.command`.
 
 If Finder blocks `install.command` itself, run it from a terminal (`bash install.sh`) — the Finder block does not apply there.
 
@@ -125,12 +108,13 @@ If Finder blocks `install.command` itself, run it from a terminal (`bash install
 | macOS | macOS 12 or newer; the native window needs macOS 14 or newer, on 12–13 the same GUI opens in your browser |
 | Windows | Windows 10 1803+ for the GUI (WebView2 ships with it); the CLI needs nothing |
 
-### Verify checksums
+### Verify what you downloaded
 
-Each release includes a `checksums.txt`:
+Each release includes a `checksums.txt` listing every archive:
 
 ```bash
-sha256sum -c checksums.txt --ignore-missing
+sha256sum -c checksums.txt --ignore-missing          # Linux
+shasum -a 256 -c checksums.txt --ignore-missing      # macOS
 ```
 
 ---
@@ -140,6 +124,7 @@ sha256sum -c checksums.txt --ignore-missing
 - 🐛 **Bug report** — [open an issue](https://github.com/gal-agent/gal-release/issues/new?labels=bug)
 - ✨ **Feature request** — [open an issue](https://github.com/gal-agent/gal-release/issues/new?labels=enhancement)
 - 💬 **Website form** — [agent-home.ai/feedback.html](https://agent-home.ai/feedback.html)
+- 📖 **How do I …?** — [Discussions](https://github.com/gal-agent/gal-release/discussions)
 
 ## Community
 
@@ -156,4 +141,3 @@ Scan the QR code to join the user feedback group (Feishu):
 ## License
 
 GAL is released under the Apache License 2.0 — the binaries in this repository are distributed under its terms. Third-party components and their notices are listed in the `NOTICE` file of the source distribution.
-
